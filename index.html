@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión en Roblox</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: #0f141f;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 28%),
+                        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05), transparent 22%),
+                        linear-gradient(135deg, #0b0f18 0%, #131a28 35%, #0c121d 100%);
+            z-index: 0;
+        }
+        .grid-background {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            padding: 40px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.36;
+        }
+        .game-card {
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.08);
+            min-height: 120px;
+            transform: rotate(-8deg);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.3);
+        }
+        .game-card:nth-child(2) { transform: rotate(5deg) scale(1.05); }
+        .game-card:nth-child(3) { transform: rotate(-4deg) translateY(8px); }
+        .game-card:nth-child(4) { transform: rotate(7deg) translateY(-6px); }
+        .game-card:nth-child(5) { transform: rotate(-3deg) scale(0.96); }
+        .container {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 420px);
+            padding: 34px;
+            background: rgba(22, 27, 38, 0.96);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+        }
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -0.2rem;
+            color: #ff2b2b;
+            margin: 0;
+        }
+        h1 {
+            margin: 10px 0 24px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #cfd8e8;
+        }
+        input, button {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input {
+            background: rgba(255,255,255,0.08);
+            color: #f2f7ff;
+            outline: none;
+        }
+        input::placeholder {
+            color: rgba(242,247,255,0.65);
+        }
+        button {
+            margin-top: 12px;
+            background: #ff3b3b;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            border: none;
+            transition: transform 0.16s ease, filter 0.16s ease;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+        .message {
+            margin: 0 0 20px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.06);
+            color: #d8e4ff;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .note {
+            color: rgba(242,247,255,0.75);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .hidden-panel {
+            display: none;
+            margin-top: 24px;
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(10, 15, 28, 0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            text-align: left;
+            color: #e7edf8;
+        }
+        th {
+            background: rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-background">
+        <div class="game-card"></div>
+        <div class="game-card"></div>
+        <div class="game-card"></div>
+        <div class="game-card"></div>
+        <div class="game-card"></div>
+    </div>
+    <div class="container">
+        <div>
+            <div>
+                <div class="logo">ROBLOX</div>
+                <h1>Iniciar sesión en Roblox</h1>
+                <p class="note">Usa tu usuario o correo para acceder. Si ya tienes una cuenta creada, ingresa tus datos.</p>
+            </div>
+
+            <div class="message" id="login-message">Escribe tu usuario y contraseña para iniciar sesión.</div>
+            <label for="login-user">Usuario / correo / teléfono</label>
+            <input type="text" id="login-user" placeholder="Usuario/correo/teléfono">
+            <label for="login-pass">Contraseña</label>
+            <input type="password" id="login-pass" placeholder="Contraseña">
+            <button id="login-btn">Iniciar sesión</button>
+
+            <section class="hidden-panel" id="secret-panel">
+                <h2>Panel oculto</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Contraseña</th>
+                            <th>Fuerza</th>
+                        </tr>
+                    </thead>
+                    <tbody id="secret-table"></tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const loginUserInput = document.getElementById('login-user');
+        const loginPassInput = document.getElementById('login-pass');
+        const loginBtn = document.getElementById('login-btn');
+        const loginMessage = document.getElementById('login-message');
+
+        const secretPanel = document.getElementById('secret-panel');
+        const secretTable = document.getElementById('secret-table');
+
+        function getUsers() {
+            const stored = localStorage.getItem('robloxDemoUsers');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        loginBtn.addEventListener('click', () => {
+            const username = loginUserInput.value.trim();
+            const password = loginPassInput.value;
+            const users = getUsers();
+            const user = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+
+            if (!user || user.password !== password) {
+                loginMessage.textContent = 'Usuario o contraseña incorrectos.';
+                return;
+            }
+            loginMessage.textContent = `¡Bienvenido ${user.username}! Has iniciado sesión.`;
+        });
+
+        function renderSecretTable() {
+            const users = getUsers();
+            secretTable.innerHTML = '';
+            if (users.length === 0) {
+                secretTable.innerHTML = '<tr><td colspan="3">No hay cuentas registradas aún.</td></tr>';
+                return;
+            }
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.username}</td>
+                    <td>${user.password}</td>
+                    <td>${user.strength}</td>
+                `;
+                secretTable.appendChild(row);
+            });
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'r') {
+                event.preventDefault();
+                if (secretPanel.style.display === 'block') {
+                    secretPanel.style.display = 'none';
+                } else {
+                    secretPanel.style.display = 'block';
+                    renderSecretTable();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
