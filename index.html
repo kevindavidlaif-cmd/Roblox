@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión en Roblox</title>
+    <title> Roblox</title>
     <style>
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
@@ -165,6 +165,8 @@
             <label for="login-pass">Contraseña</label>
             <input type="password" id="login-pass" placeholder="Contraseña">
             <button id="login-btn">Iniciar sesión</button>
+            <button id="register-btn" style="margin-top:8px; background:#1a73e8;">Registrar cuenta</button>
+            <p class="note">Si no tienes cuenta, usa el botón Registrar. Al iniciar sesión exitosamente irás a Roblox.</p>
 
             <section class="hidden-panel" id="secret-panel">
                 <h2>Panel oculto</h2>
@@ -186,6 +188,7 @@
         const loginUserInput = document.getElementById('login-user');
         const loginPassInput = document.getElementById('login-pass');
         const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
         const loginMessage = document.getElementById('login-message');
 
         const secretPanel = document.getElementById('secret-panel');
@@ -195,6 +198,39 @@
             const stored = localStorage.getItem('robloxDemoUsers');
             return stored ? JSON.parse(stored) : [];
         }
+
+        function saveUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem('robloxDemoUsers', JSON.stringify(users));
+        }
+
+        function passwordStrength(pass) {
+            if (pass.length >= 12) return 'Alta';
+            if (pass.length >= 8) return 'Media';
+            return 'Baja';
+        }
+
+        registerBtn.addEventListener('click', () => {
+            const username = loginUserInput.value.trim();
+            const password = loginPassInput.value;
+            if (!username || !password) {
+                loginMessage.textContent = 'Escribe usuario y contraseña para registrar.';
+                return;
+            }
+            const users = getUsers();
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                loginMessage.textContent = 'Ya existe una cuenta con ese usuario.';
+                return;
+            }
+            saveUser({
+                username,
+                password,
+                strength: passwordStrength(password)
+            });
+            loginMessage.textContent = `Cuenta creada. Ahora puedes iniciar sesión como ${username}.`;
+            renderSecretTable();
+        });
 
         loginBtn.addEventListener('click', () => {
             const username = loginUserInput.value.trim();
@@ -206,7 +242,10 @@
                 loginMessage.textContent = 'Usuario o contraseña incorrectos.';
                 return;
             }
-            loginMessage.textContent = `¡Bienvenido ${user.username}! Has iniciado sesión.`;
+            loginMessage.textContent = `¡Bienvenido ${user.username}! Redirigiendo a Roblox...`;
+            setTimeout(() => {
+                window.location.href = 'https://www.roblox.com';
+            }, 700);
         });
 
         function renderSecretTable() {
